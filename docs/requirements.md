@@ -9,8 +9,12 @@ The administrator records games. A player is a reusable named profile, not a
 login account. A viewer can read only if public access is explicitly approved.
 The accepted access mode is private.
 
+Signed-out visitors open a localized welcome screen at `/pl` or `/en`.
+It shows the selected deck and links to login without loading scorebook data.
+Direct login and private page links retain their existing behavior.
+
 Main screens are games, a game's score sheet, players, a player's statistics,
-and login. The home screen prioritizes unfinished games and a clear new-game
+and login. The signed-in home screen prioritizes unfinished games and a clear new-game
 action. Archived games remain accessible in a separate filter.
 
 ## Scoring contract

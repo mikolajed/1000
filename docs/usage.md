@@ -17,8 +17,12 @@ non-voided round.
 
 ## Sign in
 
-Open the application and choose `Zaloguj się przez Google` / `Sign in with
-Google`, then select the Google account linked to the existing administrator.
+Open the application and choose `Zaloguj się` / `Sign in` below the cards.
+The Tysiąc wordmark on the login screen returns to the welcome screen.
+An administrator already signed in goes straight to the games list.
+
+Choose `Zaloguj się przez Google` / `Sign in with Google`, then select the
+Google account linked to the existing administrator.
 Email and the privately configured password remain available as a fallback.
 There is no public registration. Player profiles do not need email addresses
 or accounts.

@@ -7,9 +7,9 @@ import { messages } from "@/messages";
 import { LanguageSwitch, OfflineNotice } from "@/components/common";
 import type { Locale } from "@/lib/types";
 
-export function Brand({ locale }: { locale: Locale }) {
+export function Brand({ locale, welcome = false }: { locale: Locale; welcome?: boolean }) {
   return (
-    <Link className="brand" href={`/${locale}/games`}>
+    <Link className="brand" href={welcome ? `/${locale}` : `/${locale}/games`}>
       <Spade aria-hidden="true" size={25} fill="currentColor" strokeWidth={1} />
       <span>
         Tysiąc<span className="brand-dot">.</span>

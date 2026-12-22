@@ -34,6 +34,13 @@ Body text starts at 16px with 1.5 line height. Use a restrained scale of
 with 8/12/16/24/32px gaps makes the score sheet dense without crowding controls.
 Prose stays under approximately 70 characters per line.
 
+## Welcome screen
+
+Four aces fan out once behind the current deck back on the public welcome
+screen. Use the final pose immediately for reduced motion. Keep the sign-in
+link available throughout. Short landscape screens place the cards next to
+the title. Keep this decoration away from score entry and player statistics.
+
 ## Layout options and choice
 
 Option A is a familiar dashboard: stacked summary cards, chart, then game

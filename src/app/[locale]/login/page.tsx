@@ -1,10 +1,9 @@
-import { redirect } from "next/navigation";
 import { ThemePicker } from "@/components/theme-picker";
 import { DeckArt } from "@/components/deck-art";
 
 import { asLocale, messages } from "@/messages";
 import { configured } from "@/lib/supabase/server";
-import { authorizedClient } from "@/lib/auth";
+import { redirectSignedInAdmin } from "@/lib/auth";
 import { LoginForm } from "@/components/login-form";
 import { Brand } from "@/components/shell";
 import { Feedback, LanguageSwitch } from "@/components/common";
@@ -21,22 +20,13 @@ export default async function LoginPage({
 }) {
   const locale = asLocale((await params).locale);
   const t = messages(locale);
-  let allowed = false;
-  if (configured()) {
-    try {
-      await authorizedClient();
-      allowed = true;
-    } catch {
-      /* The login form also reports failed connections. */
-    }
-  }
-  if (allowed) redirect(`/${locale}/games`);
+  await redirectSignedInAdmin(locale);
   const google = await googleAvailable();
   const error = googleLoginError((await searchParams).authError);
   return (
     <main className="login-page">
       <section className="login-identity">
-        <Brand locale={locale} />
+        <Brand locale={locale} welcome />
         <DeckArt card />
         <div className="login-tagline">
           <h1>{t.tagline}</h1>

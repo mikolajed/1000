@@ -10,6 +10,13 @@ correction/void history; completion, draws, reopening and archiving; reusable
 player profiles and statistics; JSON export; Polish default and English UI;
 single-administrator authorization enforced on the server and in Postgres.
 
+## Welcome screen
+
+The signed-out entry screen at `/pl` and `/en` links to the existing login.
+Author checks in local Chromium covered both languages, all four decks,
+the one-time animation, reduced motion, portrait and landscape layouts,
+password login, administrator redirection and signed-out private route denial.
+
 ## Collectible-deck themes
 
 [DDR-0002](decisions/ddr/0002-collectible-deck-themes.md) is accepted.

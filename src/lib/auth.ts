@@ -24,6 +24,18 @@ export async function assertAdmin(client: Awaited<ReturnType<typeof serverClient
   if (policyError) throw new Error("genericError");
   if (!data) throw new Error("forbidden");
 }
+// The public welcome and login screens never need the private book.
+export async function redirectSignedInAdmin(locale: Locale) {
+  if (!configured()) return;
+  try {
+    await authorizedClient();
+  } catch {
+    // Stay on the public screen. The login form can report connection errors.
+    return;
+  }
+  redirect(`/${locale}/games`);
+}
+
 export async function requireAdmin(locale: Locale) {
   try {
     return await authorizedClient();
