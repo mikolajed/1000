@@ -4,7 +4,7 @@ This is the operating runbook for Vercel Hobby plus Supabase Free. Current
 resources, publication status and checks are in [release status](release-status.md).
 The implementation follows the accepted
 [architecture](decisions/adr/0001-free-hosted-stack.md) and
-[access](decisions/sdr/0001-single-administrator.md) decisions.
+[access](decisions/sdr/0002-google-administrator-sign-in.md) decisions.
 
 Production is available at [tysiac-scorebook.vercel.app](https://tysiac-scorebook.vercel.app).
 Use the pinned Node 24 runtime. The rooted `/supabase/` upload-ignore rule
@@ -30,9 +30,11 @@ Routine login does not rely on email delivery.
 ignored `.local-ops/supabase/config.jsonc`. Review with
 `npx supabase config diff --remote=<ref> --workdir .local-ops`, then apply with
 `config push` and the same explicit target. The helper declares only intended
-Auth properties so unrelated remote settings stay unchanged.
+Auth properties so unrelated remote settings stay unchanged, including Google
+provider credentials. It adds the two localized callback URLs. Follow the
+[Google setup guide](google-sign-in.md) to enable the provider separately.
 
-`scripts/configure-vercel.mjs <project> <scope>` reads the two public variables
+`scripts/configure-vercel.mjs <project> <scope>` reads the two public variables and server-only `APP_ORIGIN`
 from ignored `.env.production.local` and configures Production only. Verify the
 scope is Hobby before using `vercel --prod --yes --scope <scope>`. Preview
 environments are not configured with the production database.

@@ -3,7 +3,10 @@
 This plan preceded implementation. The maintainer explicitly accepted all five
 initial records in the [decision index](decisions/README.md), then authorized
 implementation and free deployment. See [release status](release-status.md)
-for the current delivery state and verification.
+for the current delivery state and verification. The later accepted
+[SDR-0002](decisions/sdr/0002-google-administrator-sign-in.md) adds Google for
+the same administrator with password fallback. The tables below retain the
+initial planning context.
 
 ## Brief and recommendations
 

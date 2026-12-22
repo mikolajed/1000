@@ -63,5 +63,6 @@ implementation and release evidence are in [release status](../release-status.md
 | [PDR-0001](pdr/0001-first-milestone.md) | Accepted | Exact-point scorebook and first release scope |
 | [ADR-0001](adr/0001-free-hosted-stack.md) | Accepted | Next.js, Supabase and Vercel on free plans |
 | [DDR-0001](ddr/0001-score-sheet-on-felt.md) | Accepted | A score sheet on green felt |
-| [SDR-0001](sdr/0001-single-administrator.md) | Accepted | One administrator with private initial access |
+| [SDR-0001](sdr/0001-single-administrator.md) | Superseded | One administrator with private initial access |
+| [SDR-0002](sdr/0002-google-administrator-sign-in.md) | Accepted | Google sign-in for the existing administrator |
 | [GDR-0001](gdr/0001-human-led-llm-development.md) | Accepted | Human decisions and focused LLM implementation |

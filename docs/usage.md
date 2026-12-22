@@ -6,13 +6,16 @@ Polish is the default; `English` switches to English and remembers the choice.
 
 ## Sign in
 
-Open the application and choose `Zaloguj się` / `Sign in`. Use the administrator's
-email and the password set privately in Supabase Auth. There is no public
-registration. Player profiles do not need email addresses or accounts.
+Open the application and choose `Zaloguj się przez Google` / `Sign in with
+Google`, then select the Google account linked to the existing administrator.
+Email and the privately configured password remain available as a fallback.
+There is no public registration. Player profiles do not need email addresses
+or accounts.
 
-The site is private, as accepted in SDR-0001. A successful login from an
-unapproved account does not unlock data
-or editing. Sign out on shared devices.
+The site is private, as accepted in
+[SDR-0002](decisions/sdr/0002-google-administrator-sign-in.md). A successful
+Google login alone does not unlock data or editing; the account must match the
+existing administrator registry. Sign out on shared devices.
 
 ## Start a game
 

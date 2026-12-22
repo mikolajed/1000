@@ -2,7 +2,7 @@
 
 A small scorebook for games of Tysiąc. Record every point, continue an unfinished
 game later, and see each player's history. One administrator manages the data.
-The interface will support Polish and English, with Polish as the default.
+The interface supports Polish and English, with Polish as the default.
 
 **Live: [tysiac-scorebook.vercel.app](https://tysiac-scorebook.vercel.app)**
 
@@ -19,6 +19,7 @@ Repository documentation, code and commit messages use English.
 - Reuse player profiles and calculate statistics from recorded results.
 - Correct mistakes without losing the previous values.
 - Use a polished, mobile-friendly score sheet in Polish or English.
+- Sign in with Google or the existing administrator password.
 - Keep editing exclusive to one account and operate within free hosting plans.
 
 Stack: Next.js, TypeScript, Supabase Postgres and Auth, Vercel Hobby.

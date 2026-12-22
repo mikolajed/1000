@@ -24,8 +24,8 @@ single-administrator authorization enforced on the server and in Postgres.
 - Source repository: [mikolajed/1000](https://github.com/mikolajed/1000). The
   maintainer authorized the initial commit and push. Credentials, local
   environment/provider files, generated test records and exports are excluded.
-- Current deployment: `dpl_FckswzYHZZ6mUuy6N8xWq8N39Wow`, Node 24, production.
-  [Deployment details](https://vercel.com/mikolajs-projects-19aa3927/tysiac-scorebook/FckswzYHZZ6mUuy6N8xWq8N39Wow).
+- Current deployment: `dpl_BkeU4cbLeF3eonSceM1mTDszD9h6`, Node 24, production.
+  [Deployment details](https://vercel.com/mikolajs-projects-19aa3927/tysiac-scorebook/BkeU4cbLeF3eonSceM1mTDszD9h6).
 
 ## Observed verification
 
@@ -53,6 +53,76 @@ single-administrator authorization enforced on the server and in Postgres.
   This is targeted checking, not an independent full accessibility audit.
 - Browser automation used headless Chromium; physical iOS/Android devices were
   not used. Self-hosted font licenses are retained under `public/licenses/`.
+
+## Google sign-in integration
+
+The maintainer explicitly accepted
+[SDR-0002](decisions/sdr/0002-google-administrator-sign-in.md), superseding
+SDR-0001. The application code is manually deployed to the same Vercel project.
+The maintainer authorized committing and pushing this integration from
+`codex/google-sign-in`. Deployment remains manual; Git deployment automation
+is not configured.
+
+Implemented: Polish/English Google entry, SDK PKCE cookies, fixed-origin
+localized callback, verified user/live administrator registry check, translated
+failure/cancellation messages and password fallback. No database or RLS change
+was required. `APP_ORIGIN` and the two exact Supabase callback allowlist entries
+are configured. Deployment helpers preserve Google provider configuration.
+
+Observed checks for this change:
+
+- TypeScript, ESLint, production build and all 59 unit tests pass (22 domain,
+  37 authentication).
+- All 17 local database checks pass again, including outsider denial and
+  immediate registry revocation with an existing identity.
+- Local headless Chromium with a synthetic provider verifies both languages,
+  360/768/1440px layouts, the SDK authorization request and delivered PKCE
+  cookie, cancellation, invalid code, fixed redirects and hiding the button
+  when the provider is disabled. This is not a real Google consent test.
+- Deployment manifest and working-tree audit exclude private credentials,
+  local operator files and generated test data.
+- Read-only production browser smoke passes: private routes, fixed localized
+  cancellation, mobile login, existing-owner password fallback and signout.
+- These are author checks; no independent review was performed.
+- Production Auth settings report Google enabled, email enabled, public
+  signup disabled and anonymous sign-in disabled. The Google button is visible.
+
+**Provider preparation:** a dedicated Google Cloud project `tysiac-scorebook`
+was created without attaching billing. Its consent screen uses External /
+Testing, one owner tester and only openid/email/profile scopes. The Web client
+form was prepared with the exact production origin and Supabase callback; the
+owner reports creating it and entering its credentials in Supabase. No Google
+client secret was read, entered by the agent or stored in project files.
+
+**Live Google verification:** after the owner corrected the client secret,
+a real Google login completed the account selection and basic identity consent,
+then reached the authorized Polish game list. The session survived reload and
+opened both Polish and English game screens. Google is linked to the original
+administrator Auth user ID; production still has exactly one Auth account and
+one administrator, with zero Google identities outside that registry. The
+initial `invalid_client` provider failure is resolved. No client credential was
+read or entered by the agent.
+
+Access verification after provider activation confirms one Auth account and
+one administrator, all seven tables with RLS, and the original verified owner
+ID matching the private provisioning record. Anonymous HTTP reads/RPC are
+denied. A synthetic unrelated database identity sees zero rows in all seven
+tables and `read_book` raises `forbidden`; the test transaction was rolled back.
+The existing owner's password login and authorized `read_book` still succeed.
+Application identities have no INSERT/UPDATE/DELETE privilege on `app_admin`;
+the post-trial database check finds one Auth account, one administrator and
+Google linked to that same original owner. Password fallback was rechecked
+after linking; the verified identity still matches the private provisioning
+record and the authorized `read_book` succeeds. Anonymous HTTP access remains
+denied.
+No scorebook data or administrator registration was changed. A real second
+Google account was not used; the single-tester Google configuration was kept.
+
+A follow-up callback fix explicitly clears inherited provider URL fragments,
+with a regression test, so provider details do not remain in the login URL.
+This fix is deployed; live headless Chromium verifies fragment removal and
+translated errors in both locales with synthetic inputs, plus the visible
+Google/password entry and 360px layout.
 
 ## Free-plan limits
 

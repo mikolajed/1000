@@ -261,7 +261,7 @@ try {
   );
   writeFileSync(
     ".env.local",
-    `NEXT_PUBLIC_SUPABASE_URL=${url}\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${config.PUBLISHABLE_KEY ?? config.ANON_KEY}\n`,
+    `NEXT_PUBLIC_SUPABASE_URL=${url}\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${config.PUBLISHABLE_KEY ?? config.ANON_KEY}\nAPP_ORIGIN=http://127.0.0.1:3000\n`,
   );
   console.log(`${checks} database checks passed; synthetic browser fixture is ready.`);
 } finally {

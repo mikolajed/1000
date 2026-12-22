@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  logging: {
+    serverFunctions: false,
+    incomingRequests: { ignore: [/\/(pl|en)\/auth\/callback/] },
+  },
   async headers() {
     return [
       {

@@ -5,9 +5,18 @@ import { configured } from "@/lib/supabase/server";
 import { authorizedClient } from "@/lib/auth";
 import { LoginForm } from "@/components/login-form";
 import { Brand } from "@/components/shell";
-import { LanguageSwitch } from "@/components/common";
+import { Feedback, LanguageSwitch } from "@/components/common";
+import { GoogleLogin } from "@/components/google-login";
+import { googleAvailable } from "@/lib/google-auth";
+import { googleLoginError } from "@/lib/auth-redirects";
 
-export default async function LoginPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function LoginPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ authError?: string | string[] }>;
+}) {
   const locale = asLocale((await params).locale);
   const t = messages(locale);
   let allowed = false;
@@ -20,6 +29,8 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
     }
   }
   if (allowed) redirect(`/${locale}/games`);
+  const google = await googleAvailable();
+  const error = googleLoginError((await searchParams).authError);
   return (
     <main className="login-page">
       <section className="login-identity">
@@ -56,7 +67,9 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
           </span>
           <h2>{configured() ? t.signIn : t.setupTitle}</h2>
           <p className="login-instruction">{configured() ? t.loginNote : t.setupBody}</p>
-          {configured() && <LoginForm locale={locale} />}
+          <Feedback error={error} locale={locale} />
+          {google && <GoogleLogin locale={locale} />}
+          {configured() && <LoginForm locale={locale} autoFocus={!google} />}
         </div>
         <span className="login-panel-foot">Tysiąc · {t.private}</span>
       </section>

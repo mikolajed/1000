@@ -1460,6 +1460,28 @@ table {
 .login-form {
   gap: 20px;
 }
+.google-login {
+  display: grid;
+  gap: 12px;
+}
+.google-login > .button {
+  background: white;
+}
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.login-divider:before,
+.login-divider:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
 .login-form > .button {
   margin-top: 8px;
 }

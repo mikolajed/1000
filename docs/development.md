@@ -40,7 +40,10 @@ API URL and publishable key. Use this isolated stack for development, not as
 the only copy of real games. Browser tests use the ignored synthetic fixture.
 
 No service-role key or administrator password belongs in the Next.js environment.
-`.env.example` lists the two public variables. `.env.production.local` is an
+`.env.example` lists the two public variables and server-only canonical
+`APP_ORIGIN`. Use `http://127.0.0.1:3000` locally; production requires HTTPS.
+Google credentials belong only in Supabase provider configuration; see
+[Google setup](google-sign-in.md). `.env.production.local` is an
 ignored operator file. Vercel linking can rewrite `.env.local`; restore the
 local Supabase settings before continuing development. Keep all operator
 files and credentials out of prompts and logs.
@@ -52,7 +55,7 @@ files and credentials out of prompts and logs.
 | `npm run dev` | Local Next.js server |
 | `npm run lint` | Project ESLint checks; excludes installed browser/Python tools |
 | `npm run typecheck` | Strict TypeScript checks |
-| `npm test` | Exact scoring and statistics tests |
+| `npm test` | Exact scoring, statistics and authentication tests |
 | `npm run test:db` | Local transaction, RLS, integrity, conflict and revocation tests |
 | `npm run test:e2e` | Python Playwright flow; requires the local app and fixture |
 | `node scripts/test-restore.mjs` | Rolled-back local restore verification after the browser export check |

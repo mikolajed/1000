@@ -19,7 +19,7 @@ behavior and explain how to revoke access.
 
 The accepted boundary is one Supabase Auth administrator, private reads and
 database-enforced authorization. See
-[SDR-0001](docs/decisions/sdr/0001-single-administrator.md) and the
+[SDR-0002](docs/decisions/sdr/0002-google-administrator-sign-in.md) and the
 [access matrix](docs/data-model.md#access-matrix). Verified server/database
 checks are in [release status](docs/release-status.md). Public visibility
 would require a new maintainer choice.

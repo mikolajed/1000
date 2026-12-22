@@ -6,6 +6,10 @@ import type { Book, Locale } from "@/lib/types";
 export async function authorizedClient() {
   if (!configured()) throw new Error("not_configured");
   const client = await serverClient();
+  await assertAdmin(client);
+  return client;
+}
+export async function assertAdmin(client: Awaited<ReturnType<typeof serverClient>>) {
   const {
     data: { user },
     error,
@@ -19,7 +23,6 @@ export async function authorizedClient() {
     .maybeSingle();
   if (policyError) throw new Error("genericError");
   if (!data) throw new Error("forbidden");
-  return client;
 }
 export async function requireAdmin(locale: Locale) {
   try {

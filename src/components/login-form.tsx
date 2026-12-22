@@ -7,7 +7,7 @@ import { messages } from "@/messages";
 import { Busy, Feedback } from "@/components/common";
 import type { Locale } from "@/lib/types";
 
-export function LoginForm({ locale }: { locale: Locale }) {
+export function LoginForm({ locale, autoFocus = true }: { locale: Locale; autoFocus?: boolean }) {
   const t = messages(locale);
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -45,7 +45,7 @@ export function LoginForm({ locale }: { locale: Locale }) {
           required
           maxLength={254}
           placeholder="you@example.com"
-          autoFocus
+          autoFocus={autoFocus}
         />
       </label>
       <label>

@@ -1,8 +1,10 @@
 # SDR-0001 — One administrator with private initial access
 
-**Status** — Accepted
+**Status** — Superseded
 
 **Maintainer decision and date** — 2026-12-21 — Accepted SDR-0001 — explicit maintainer approval of the five-record batch
+
+Superseded by [SDR-0002 — Google sign-in for the existing administrator](0002-google-administrator-sign-in.md).
 
 ## Threat and boundary
 
