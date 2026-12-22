@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import Link from "next/link";
 import { ArrowRight, Club, Diamond, Heart, Spade } from "lucide-react";
 import { LanguageSwitch } from "@/components/common";
@@ -6,6 +7,8 @@ import { ThemePicker } from "@/components/theme-picker";
 import { redirectSignedInAdmin } from "@/lib/auth";
 import { asLocale, messages } from "@/messages";
 import styles from "./welcome.module.css";
+
+export const viewport: Viewport = { viewportFit: "cover" };
 
 function Hand() {
   return (

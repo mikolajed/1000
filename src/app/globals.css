@@ -1397,14 +1397,20 @@ table {
   color: var(--muted);
 }
 .loading-screen {
-  min-height: 70vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  place-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
   color: var(--felt);
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: clamp(20px, 5vw, 24px);
+}
+.loading-screen .spin {
+  align-self: end;
 }
 
 @media (min-width: 1500px) {

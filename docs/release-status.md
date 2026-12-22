@@ -22,6 +22,11 @@ at widths from 320 to 1440 CSS pixels. At 666 pixels the center card fills
 the 180-pixel hand. The browser suite checks card alignment and verifies that
 `1000`, `0` and `-1000` fit in the round form without horizontal scrolling.
 
+Local WebKit and Chromium checks covered the welcome canvas in all four
+decks, simulated safe areas, and a delayed transition to the login form.
+The Polish and English loading labels stayed centered from 320 to 1440 CSS
+pixels. Actual Safari toolbar rendering on an iPhone remains unverified.
+
 ## Collectible-deck themes
 
 [DDR-0002](decisions/ddr/0002-collectible-deck-themes.md) is accepted.

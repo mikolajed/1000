@@ -48,6 +48,13 @@ with sync_playwright() as p:
     expect(page.get_by_role("heading", name="Tysiąc", exact=True)).to_be_visible()
     expect(page.locator("form")).to_have_count(0)
     expect(page.locator(".deck-back")).to_be_visible()
+    viewport = page.locator('meta[name="viewport"]')
+    assert "viewport-fit=cover" in viewport.get_attribute("content")
+    assert page.evaluate("""() => {
+        const canvas = getComputedStyle(document.documentElement).backgroundColor;
+        return canvas === getComputedStyle(document.body).backgroundColor
+            && canvas !== "rgba(0, 0, 0, 0)";
+    }"""), "The welcome canvas must extend behind the browser controls"
     for width in [1440, 760, 360]:
         screenshot(page, f"welcome-{width}.png", width)
         # The center card must fill the hand even at the login page's mobile breakpoint.
@@ -60,6 +67,8 @@ with sync_playwright() as p:
     expect(page).to_have_url(f"{BASE}/en")
     page.get_by_role("link", name="Sign in", exact=True).click()
     expect(page).to_have_url(f"{BASE}/en/login")
+    expect(page.locator(".login-page")).to_be_visible()
+    assert "viewport-fit=cover" not in viewport.get_attribute("content")
     page.get_by_role("link", name="Polski", exact=True).click()
     expect(page).to_have_url(f"{BASE}/pl/login")
     page.get_by_role("link", name="Tysiąc.", exact=True).click()

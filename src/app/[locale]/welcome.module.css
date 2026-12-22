@@ -1,12 +1,23 @@
+/* Keep the canvas behind mobile browser controls in the selected deck color. */
+html:has(.welcome),
+body:has(.welcome) {
+  background-color: var(--coat);
+}
+
 .welcome {
   --frame: clamp(10px, 2vw, 25px);
+  --top: calc(var(--frame) + env(safe-area-inset-top, 0px));
+  --bottom: calc(var(--frame) + env(safe-area-inset-bottom, 0px));
+  --side: calc(var(--frame) + max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
   --gold: color-mix(in srgb, var(--brass) 48%, transparent);
   position: relative;
   isolation: isolate;
   min-height: 100svh;
+  min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr;
-  padding: calc(var(--frame) + 10px) calc(var(--frame) + clamp(16px, 3vw, 48px));
+  padding-block: calc(var(--top) + 10px) calc(var(--bottom) + 10px);
+  padding-inline: calc(var(--side) + clamp(16px, 3vw, 48px));
   color: var(--on-coat);
   background: radial-gradient(
     ellipse at 50% 40%,
@@ -30,7 +41,7 @@
   opacity: 0.115;
 }
 .welcome::after {
-  inset: var(--frame);
+  inset: var(--top) var(--side) var(--bottom);
   border: 1px solid var(--gold);
   border-radius: 14px;
   outline: 1px solid color-mix(in srgb, var(--brass) 25%, transparent);
