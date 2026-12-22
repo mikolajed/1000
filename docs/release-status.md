@@ -25,7 +25,9 @@ the 180-pixel hand. The browser suite checks card alignment and verifies that
 Local WebKit and Chromium checks covered the welcome canvas in all four
 decks, simulated safe areas, and a delayed transition to the login form.
 The Polish and English loading labels stayed centered from 320 to 1440 CSS
-pixels. Actual Safari toolbar rendering on an iPhone remains unverified.
+pixels. After fading the grain and gradient, both outer pixel rows matched
+the canvas color in all four decks at 320×568, 390×844, 414×750 and 844×390
+in both engines. Actual Safari toolbar rendering on an iPhone remains unverified.
 
 ## Collectible-deck themes
 

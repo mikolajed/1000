@@ -66,6 +66,12 @@ keyboard focus, table semantics, contrast, long names, negative totals, four
 players, reduced motion and a mobile minus-entry path. Keep screenshots only
 with synthetic data. Language switching must preserve context and unsaved work.
 
+On the welcome screen, compare the top and bottom pixel rows of a full-page
+screenshot with the deck's `--coat` color. Check the corners as well as the
+center. Matching only the computed document and body colors misses a visible
+seam where the grain and gradient meet the browser controls. Verify the
+transition in Safari with the toolbar visible when an iPhone is available.
+
 For local exploratory checks, apply the `webapp-testing` skill using native
 Python Playwright scripts. Run its server helper with `--help` before use;
 inspect the rendered page after it has settled, discover descriptive selectors,
