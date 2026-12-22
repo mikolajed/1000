@@ -111,6 +111,8 @@ const en = {
   archivedHint: "This game is archived. Restore it to continue playing.",
   winner: "Winner",
   draw: "Draw",
+  theme: "Deck theme",
+  lastRound: "Last round",
   leader: "Leading",
   targetLabel: "Target",
   emptyFinish: "Save at least one round before finishing.",
@@ -166,6 +168,7 @@ const en = {
   scoreFor: "Points for",
   updating: "Updating…",
   showArchived: "Show archived",
+  roundsMany: "rounds",
   roundCount: "rounds",
   dateUnknown: "Date unavailable",
 };
@@ -280,6 +283,8 @@ const pl: typeof en = {
   archivedHint: "Gra jest zarchiwizowana. Przywróć ją, aby kontynuować.",
   winner: "Zwycięzca",
   draw: "Remis",
+  theme: "Motyw talii",
+  lastRound: "Ostatnio",
   leader: "Prowadzi",
   targetLabel: "Cel",
   emptyFinish: "Zapisz przynajmniej jedno rozdanie, zanim zakończysz grę.",
@@ -335,6 +340,7 @@ const pl: typeof en = {
   scoreFor: "Punkty gracza",
   updating: "Aktualizowanie…",
   showArchived: "Pokaż zarchiwizowanych",
+  roundsMany: "rozdań",
   roundCount: "rozdania",
   dateUnknown: "Data niedostępna",
 };

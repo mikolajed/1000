@@ -16,7 +16,7 @@ initial planning context.
 | Precision of one point | Signed integers throughout; never round scores |
 | Continue games later | Persist each saved round; list unfinished games |
 | Statistics per player | Stable player identities, game history and derived statistics |
-| Attractive application | A score sheet on green felt, designed for phone use at the table |
+| Attractive application | Four collectible-deck themes with Heritage as default, designed for phone use at the table |
 | One person can edit | One Supabase email/password account, authorized by its user ID |
 | Free with little data | Supabase Free, Vercel Hobby and the supplied hosting subdomain |
 | LLM implementation, human decisions | Short agent instructions, task handoffs and explicit decision records |

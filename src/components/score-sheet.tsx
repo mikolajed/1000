@@ -1,10 +1,12 @@
 "use client";
+import { decks } from "@/lib/themes";
 import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   Archive,
   Ban,
   Check,
+  Crown,
   History,
   Minus,
   PenLine,
@@ -146,7 +148,7 @@ function RoundForm({
           {participants.map((p, index) => (
             <label key={p.player_id} htmlFor={`score-${p.player_id}`}>
               <span className="score-label">
-                <span className={`seat-dot seat-${index}`} />
+                <span className={`seat-dot seat-${index}`} aria-hidden />
                 {p.name_snapshot}
               </span>
               <div className="score-field">
@@ -303,6 +305,20 @@ function GameActions({ locale, game, book }: { locale: Locale; game: Game; book:
   );
 }
 
+function Corner({ reverse = false }: { reverse?: boolean }) {
+  return (
+    <svg
+      className={reverse ? "score-corner reverse" : "score-corner"}
+      viewBox="0 0 73 48"
+      aria-hidden
+    >
+      {decks.map((deck) => (
+        <use key={deck} className={`art-${deck}`} href={`#ed-${deck.toLowerCase()}-corner`} />
+      ))}
+    </svg>
+  );
+}
+
 export function ScoreSheet({ locale, game, book }: { locale: Locale; game: Game; book: Book }) {
   const t = messages(locale);
   const router = useRouter();
@@ -313,6 +329,11 @@ export function ScoreSheet({ locale, game, book }: { locale: Locale; game: Game;
     .filter((r) => r.game_id === game.id)
     .sort((a, b) => b.number - a.number);
   const outcome = gameOutcome(book, game);
+  const activeRounds = rounds.filter((r) => !r.voided_at);
+  const latest = activeRounds[0];
+  const lastScores = new Map(
+    book.round_scores.filter((s) => s.round_id === latest?.id).map((s) => [s.player_id, s.points]),
+  );
   const [editing, setEditing] = useState<Round>();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string>();
@@ -352,32 +373,46 @@ export function ScoreSheet({ locale, game, book }: { locale: Locale; game: Game;
   return (
     <>
       <div className="scoreboard" style={{ "--seats": participants.length } as React.CSSProperties}>
-        {participants.map((p, index) => (
-          <div
-            className={`scoreboard-player ${outcome.leaders.includes(p.player_id) && rounds.some((r) => !r.voided_at) ? "is-leader" : ""}`}
-            key={p.player_id}
-          >
-            <div className="scoreboard-name">
-              <span className={`seat-dot seat-${index}`} />
-              <span>{p.name_snapshot}</span>
-              {game.status === "completed" && outcome.winner === p.player_id && (
-                <Trophy size={17} />
-              )}
+        {participants.map((p, index) => {
+          const leading =
+            latest && outcome.leaders.length === 1 && outcome.leaders[0] === p.player_id;
+          const previous = lastScores.get(p.player_id);
+          return (
+            <div className={`scoreboard-player ${leading ? "is-leader" : ""}`} key={p.player_id}>
+              <Corner />
+              <Corner reverse />
+              <div className="scoreboard-name">
+                <span className={`seat-dot seat-${index}`} aria-hidden />
+                <span>{p.name_snapshot}</span>
+                {game.status === "completed" && outcome.winner === p.player_id && (
+                  <Trophy size={17} />
+                )}
+              </div>
+              <span
+                className={`big-score ${outcome.totals[p.player_id] < 0 ? "negative-score" : ""}`}
+              >
+                {number(outcome.totals[p.player_id], locale)}
+              </span>
+              <span className="scoreboard-caption">
+                {leading ? (
+                  <>
+                    <Crown size={15} aria-hidden />
+                    {game.status === "completed" ? t.winner : t.leader}
+                  </>
+                ) : game.status === "completed" && outcome.leaders.includes(p.player_id) ? (
+                  t.draw
+                ) : previous === undefined ? (
+                  t.points
+                ) : (
+                  <>
+                    {t.lastRound} {previous > 0 ? "+" : ""}
+                    {number(previous, locale)}
+                  </>
+                )}
+              </span>
             </div>
-            <span
-              className={`big-score ${outcome.totals[p.player_id] < 0 ? "negative-score" : ""}`}
-            >
-              {number(outcome.totals[p.player_id], locale)}
-            </span>
-            <span className="scoreboard-caption">
-              {game.status === "completed" && outcome.leaders.includes(p.player_id)
-                ? outcome.draw
-                  ? t.draw
-                  : t.winner
-                : t.points}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
       {game.status === "in_progress" && outcome.max >= game.target_score && (
         <p className="target-banner">
@@ -395,7 +430,13 @@ export function ScoreSheet({ locale, game, book }: { locale: Locale; game: Game;
           <div className="section-heading">
             <h2>{t.scoreHistory}</h2>
             <span className="muted">
-              {rounds.filter((r) => !r.voided_at).length} {t.roundCount}
+              {activeRounds.length}{" "}
+              {activeRounds.length === 1
+                ? t.round.toLowerCase()
+                : locale === "pl" &&
+                    new Intl.PluralRules(locale).select(activeRounds.length) === "many"
+                  ? t.roundsMany
+                  : t.roundCount}
             </span>
           </div>
           {!rounds.length ? (
@@ -412,8 +453,9 @@ export function ScoreSheet({ locale, game, book }: { locale: Locale; game: Game;
                 <thead>
                   <tr>
                     <th scope="col">{t.round}</th>
-                    {participants.map((p) => (
+                    {participants.map((p, index) => (
                       <th scope="col" key={p.player_id}>
+                        <span className={`seat-dot seat-${index}`} aria-hidden />
                         {p.name_snapshot}
                       </th>
                     ))}

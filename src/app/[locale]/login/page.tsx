@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
-import { Spade } from "lucide-react";
+import { ThemePicker } from "@/components/theme-picker";
+import { DeckArt } from "@/components/deck-art";
+
 import { asLocale, messages } from "@/messages";
 import { configured } from "@/lib/supabase/server";
 import { authorizedClient } from "@/lib/auth";
@@ -35,22 +37,7 @@ export default async function LoginPage({
     <main className="login-page">
       <section className="login-identity">
         <Brand locale={locale} />
-        <div className="login-art" aria-hidden="true">
-          <div className="art-card card-back">
-            <span>♣</span>
-          </div>
-          <div className="art-card card-front">
-            <span className="card-corner">
-              A<Spade size={22} fill="currentColor" />
-            </span>
-            <div className="card-number">
-              1000<span>♠ ♥ ♦ ♣</span>
-            </div>
-            <span className="card-corner bottom">
-              A<Spade size={22} fill="currentColor" />
-            </span>
-          </div>
-        </div>
+        <DeckArt card />
         <div className="login-tagline">
           <h1>{t.tagline}</h1>
           <p>{t.loginIntro}</p>
@@ -59,6 +46,7 @@ export default async function LoginPage({
       </section>
       <section className="login-panel">
         <div className="login-language">
+          <ThemePicker locale={locale} />
           <LanguageSwitch locale={locale} />
         </div>
         <div className="login-panel-inner">

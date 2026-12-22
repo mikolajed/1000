@@ -1,23 +1,27 @@
 # Design guide
 
-Accepted direction from [DDR-0001](decisions/ddr/0001-score-sheet-on-felt.md).
+Accepted direction from [DDR-0002](decisions/ddr/0002-collectible-deck-themes.md).
 The product's primary setting is a phone beside a card table. Scores, names
 and the next save action deserve the strongest hierarchy.
 
 ## Direction and tokens
 
-Use a light score sheet resting against green felt. Rounded score panels
-suggest the shape of playing cards; an understated suit mark belongs beside
-the Tysiąc wordmark. Keep the actual score sheet quiet and readable.
+Heritage is the first-visit default. The native picker beside the language
+switch offers Heritage, Astral, Botanica and Prism on every screen. On small
+screens the layers icon opens the list. The selection applies immediately,
+including to unsaved rounds. It stays in this browser under `tysiac.deck`.
+If local storage is unavailable, the current page can still change themes.
 
-| Token | Value | Role |
-| --- | --- | --- |
-| Felt | `#174F42` | Header/table backdrop and primary actions |
-| Sheet | `#FAFCF9` | Main score surface |
-| Ink | `#172C29` | Body text and exact totals |
-| Mist | `#E8EEE9` | Secondary surfaces and row grouping |
-| Brass | `#D7B66C` | Restrained leader/finish emphasis; dark text on top |
-| Hearts | `#AF3A46` | Negative scores and destructive actions, accompanied by text/sign |
+Keep the palette and layout variations in `src/app/decks.css`. The shared
+decks list and initial paint script live in `src/lib/themes.ts`. Reuse the
+original vector artwork in `src/components/deck-art.tsx` for the two-way login
+card, heading and score corners. Keep suit order consistent across the form,
+scoreboard and table. Show a crown only for a sole leader. Other active
+scores show the most recent non-voided change when one exists.
+
+Heritage pairs carmine engraving with ivory paper. Astral uses a gold moon
+on navy. Botanica uses italic headings, floral edges and a moth. Prism uses
+a faceted tiger, cyan highlights and heavy Source Sans 3 throughout.
 
 Implemented type: **Literata** for the wordmark and large totals, **Source Sans 3**
 for forms, navigation and the score table. Self-host the needed Latin and
@@ -106,8 +110,7 @@ not overflow. At larger widths, place round entry beside the history table.
 
 The first concept included a full-screen decorative card fan and a grid of
 statistic tiles. Remove both: they delay score entry and consume phone space.
-Keep the green table surround and the score sheet as the single memorable
-visual idea. Use card references sparingly and with a clear connection to play.
+Keep the illustrations in the header and margins, clear of the score data.
 
 Check at 360px, 768px and 1440px, plus 200% zoom. Aim for WCAG AA text contrast
 and at least 44px main touch controls. Test keyboard order, visible focus,

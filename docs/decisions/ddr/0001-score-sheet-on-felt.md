@@ -1,6 +1,8 @@
 # DDR-0001 — A score sheet on green felt
 
-**Status** — Accepted
+**Status** — Superseded
+
+Superseded by [DDR-0002 — Four collectible-deck themes](0002-collectible-deck-themes.md)
 
 **Maintainer decision and date** — 2026-12-21 — Accepted DDR-0001 — explicit maintainer approval of the five-record batch
 

@@ -45,6 +45,10 @@ with sync_playwright() as p:
     page.goto(BASE)
     expect(page).to_have_url(f"{BASE}/pl/login")
     expect(page.locator("html")).to_have_attribute("lang", "pl")
+    expect(page.locator("html")).to_have_attribute("data-deck", "Heritage")
+    page.get_by_label("Motyw talii").select_option("Astral")
+    page.reload()
+    expect(page.get_by_label("Motyw talii")).to_have_value("Astral")
     screenshot(page,"login-desktop.png",1440)
     screenshot(page,"login-mobile.png",360)
     sign_in(page)
@@ -63,7 +67,13 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Zapisz rozdanie",exact=True).click()
     expect(page.locator('.feedback[role="status"]')).to_have_text("Zapisano rozdanie")
     totals(page,[67,33,-100])
+    expect(page.locator(".scoreboard-caption").first).to_have_text("Prowadzi")
     fill_scores(page,[41,-103,80])
+    for deck in ["Botanica", "Prism", "Heritage"]:
+        page.get_by_label("Motyw talii").select_option(deck)
+        expect(page.locator("html")).to_have_attribute("data-deck", deck)
+        expect(page.locator(".score-field input").nth(1)).to_have_value("-103")
+        totals(page,[67,33,-100])
     page.get_by_role("button",name="Zapisz rozdanie",exact=True).click()
     totals(page,[108,-70,-20])
     page.reload()
@@ -109,7 +119,13 @@ with sync_playwright() as p:
     assert exported["schemaVersion"] == 1
     assert all(key not in exported for key in ["app_admin","auth","password","keys"])
     assert any(g["name"]==game_name for g in exported["games"])
-    page.goto(f"{BASE}/en/players/{fixture['players'][0]}")
+    # Local fixtures may contain several players with the same display name.
+    game_id = game_url.rsplit("/", 1)[-1]
+    first_player = min(
+        (seat for seat in exported["game_players"] if seat["game_id"] == game_id),
+        key=lambda seat: seat["seat"],
+    )["player_id"]
+    page.goto(f"{BASE}/en/players/{first_player}")
     expect(page.get_by_role("heading",name="Ana",exact=True)).to_be_visible()
     expect(page.locator(".stats-strip strong")).to_have_text(["1","1","0","100%"])
     screenshot(page,"player-desktop.png",1440)

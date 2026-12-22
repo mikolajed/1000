@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Download, LockKeyhole, LogOut, Spade } from "lucide-react";
 import { signOut } from "@/lib/actions";
+import { ThemePicker } from "@/components/theme-picker";
+import { DeckArt } from "@/components/deck-art";
 import { messages } from "@/messages";
 import { LanguageSwitch, OfflineNotice } from "@/components/common";
 import type { Locale } from "@/lib/types";
@@ -45,6 +47,7 @@ export function Shell({
             </Link>
           </nav>
           <div className="header-tools">
+            <ThemePicker locale={locale} />
             <LanguageSwitch locale={locale} />
             <form action={signOut.bind(null, locale)}>
               <button
@@ -61,6 +64,7 @@ export function Shell({
       </header>
       <OfflineNotice locale={locale} />
       <main id="content" className="main-content">
+        <DeckArt />
         {children}
       </main>
       <footer className="site-footer">

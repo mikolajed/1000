@@ -4,6 +4,17 @@ This guide describes the implemented application. See [release status](release-s
 for the production address and verification results.
 Polish is the default; `English` switches to English and remembers the choice.
 
+## Choose a deck
+
+Use the layers icon beside the language switch on the sign-in page or in
+the header. Select Heritage (default), Astral, Botanica or Prism. You can
+switch while entering a round without losing the numbers. The preference
+stays in this browser, so choose a deck separately on each device.
+
+The same suit identifies a seat across the sheet. A crown marks the sole
+leader. The other active players show their score change in the latest
+non-voided round.
+
 ## Sign in
 
 Open the application and choose `Zaloguj się przez Google` / `Sign in with

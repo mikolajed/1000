@@ -1,0 +1,672 @@
+:root {
+  --field: #f0e9dd;
+  --sheet: #fffcf5;
+  --ink: #2c2025;
+  --muted: #715c56;
+  --line: #d8c6b9;
+  --control: #957865;
+  --felt: #902437;
+  --hearts: #a6273e;
+  --on-action: #fff9eb;
+  --coat: #73152b;
+  --bloom: #a92d3e;
+  --on-coat: #fff6e2;
+  --brass: #f3ce8d;
+  --trim: #a57436;
+  --mist: color-mix(in srgb, var(--line) 32%, var(--sheet));
+  --felt-deep: color-mix(in srgb, var(--felt) 90%, var(--ink));
+  --edge: 10px;
+}
+[data-deck="Astral"] {
+  color-scheme: dark;
+  --field: #0e192f;
+  --sheet: #182945;
+  --ink: #fff5df;
+  --muted: #b9c9e2;
+  --line: #475b79;
+  --control: #8599b9;
+  --felt: #efca81;
+  --hearts: #ffa2ad;
+  --on-action: #15223c;
+  --coat: #101f39;
+  --bloom: #203c63;
+  --on-coat: #fff5df;
+  --brass: #efca81;
+  --trim: #dab773;
+  --edge: 5px;
+}
+[data-deck="Botanica"] {
+  --field: #e5eddf;
+  --sheet: #fffdf3;
+  --ink: #17392f;
+  --muted: #556653;
+  --line: #b6c8ae;
+  --control: #6e876c;
+  --felt: #204f3c;
+  --hearts: #9b2b51;
+  --on-action: #fffdec;
+  --coat: #113e32;
+  --bloom: #2a5a43;
+  --on-coat: #fff8df;
+  --brass: #f9cb94;
+  --trim: #69845e;
+  --edge: 29px 6px;
+}
+[data-deck="Prism"] {
+  color-scheme: dark;
+  --font-display: var(--font-body);
+  --field: #20143d;
+  --sheet: #302154;
+  --ink: #fcf7ff;
+  --muted: #d6c6ee;
+  --line: #66568c;
+  --control: #aa99cf;
+  --felt: #83f1e4;
+  --hearts: #ffacc3;
+  --on-action: #201535;
+  --coat: #23123e;
+  --bloom: #4b2879;
+  --on-coat: #fff7f9;
+  --brass: #89f7e3;
+  --trim: #8adbd9;
+  --edge: 3px;
+}
+.theme-picker {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--felt);
+  font-size: 15px;
+}
+.theme-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.theme-picker:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.site-header .theme-picker,
+.game-card.active-game .status,
+.brand svg {
+  color: var(--brass);
+}
+.site-header :focus-visible,
+.login-identity :focus-visible,
+.game-card.active-game:focus-visible {
+  outline-color: var(--brass);
+  outline-offset: -3px;
+}
+.login-language {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.login-identity,
+.game-card.active-game,
+.stats-strip {
+  background: radial-gradient(ellipse at 68% 50%, var(--bloom), var(--coat) 80%);
+}
+.deck-back {
+  width: min(245px, 70%);
+  align-self: center;
+  transform: rotate(6deg);
+  color: var(--brass);
+  margin: 46px auto;
+  filter: drop-shadow(0 10px 14px #0004);
+}
+.ed-detail {
+  opacity: 0.8;
+}
+.art-Heritage,
+.art-Astral,
+.art-Botanica,
+.art-Prism {
+  display: none;
+}
+[data-deck="Heritage"] .art-Heritage,
+[data-deck="Astral"] .art-Astral,
+[data-deck="Botanica"] .art-Botanica,
+[data-deck="Prism"] .art-Prism {
+  display: inline;
+}
+.skip-link {
+  color: #251820;
+}
+.feedback.error,
+.feedback.success {
+  background: var(--mist);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--felt);
+}
+.feedback.error {
+  border-left-color: var(--hearts);
+  color: var(--hearts);
+}
+.surface,
+.game-card,
+.stats-strip,
+.button.primary {
+  border-radius: var(--edge);
+}
+.button.primary {
+  outline: 1px solid color-mix(in srgb, var(--on-action) 40%, transparent);
+  outline-offset: -5px;
+}
+.button.primary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.section-heading h2,
+.login-panel h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+[data-deck="Botanica"] :is(h1, h2, .brand) {
+  font-style: italic;
+}
+[data-deck="Prism"] :is(h1, h2, .brand, .big-score, .stats-strip strong, .game-card-scores strong) {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+[data-deck="Prism"] .surface {
+  border-top: 2px solid var(--brass);
+}
+[data-deck="Prism"] .history-sheet {
+  border-top-color: var(--hearts);
+}
+[data-deck="Astral"] .button.primary {
+  background: linear-gradient(125deg, #d9af67, #f7dda4 45%, #e0b56c);
+}
+.main-content {
+  position: relative;
+  isolation: isolate;
+  padding-top: 20px;
+  --gutter: 32px;
+}
+.deck-scene {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: var(--gutter);
+  height: 248px;
+  width: 45%;
+  color: var(--brass);
+  pointer-events: none;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 17%, #000 85%, transparent),
+    linear-gradient(#000 77%, transparent 87%);
+  mask-composite: intersect;
+}
+.page-heading {
+  min-height: 162px;
+  color: var(--on-coat);
+  padding: 0 44% 0 30px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+.page-heading h1 {
+  font-size: clamp(30px, 3.8vw, 48px);
+  letter-spacing: -0.04em;
+}
+.page-heading p,
+.page-heading .muted,
+.game-meta,
+.target-label,
+.target-label strong,
+.main-content .back-link,
+.main-content .back-link:hover {
+  color: var(--on-coat);
+}
+.page-heading p {
+  margin-top: 5px;
+}
+.page-heading .button.primary {
+  color: var(--coat);
+  background: var(--brass);
+  border: none;
+  outline-color: var(--coat);
+  min-height: 44px;
+  padding: 8px 18px;
+}
+.page-heading .button.primary:focus-visible,
+.main-content .back-link:focus-visible {
+  outline-color: var(--brass);
+}
+.heading-icon {
+  display: none;
+}
+.main-content .back-link {
+  margin: 0 0 4px 30px;
+}
+.main-content:has(.back-link) .page-heading {
+  min-height: 124px;
+}
+.game-heading {
+  margin-bottom: 0;
+  padding-bottom: 24px;
+}
+.game-heading h1 {
+  margin: 6px 0;
+}
+.target-label {
+  display: block;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+.target-label strong {
+  font: 600 16px var(--font-body);
+  margin-left: 7px;
+  color: var(--brass);
+}
+.game-meta .status {
+  color: var(--brass);
+  background: #ffffff0d;
+}
+.scoreboard {
+  background: none;
+  border: none;
+  gap: 16px;
+  overflow: visible;
+  padding: 0;
+  margin: 0 18px 24px;
+}
+.scoreboard .scoreboard-player {
+  padding: 20px 14px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--edge);
+  text-align: center;
+  box-shadow: 0 5px 14px -7px #35132238;
+}
+.scoreboard-player:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--trim);
+  border-radius: inherit;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.scoreboard-player.is-leader:before {
+  opacity: 1;
+}
+.scoreboard-name {
+  font-weight: 600;
+}
+.scoreboard-caption {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin-top: auto;
+}
+.scoreboard-caption svg {
+  vertical-align: -2px;
+  margin-right: 5px;
+  fill: currentColor;
+}
+.is-leader :is(.scoreboard-caption, .big-score:not(.negative-score)) {
+  color: var(--felt);
+  font-weight: 600;
+}
+.seat-dot {
+  display: inline-block;
+  font:
+    20px/1 Georgia,
+    serif;
+  color: var(--ink);
+}
+.seat-0:before {
+  content: "♠";
+}
+.seat-1:before {
+  content: "♥";
+}
+.seat-2:before {
+  content: "♣";
+}
+.seat-3:before {
+  content: "♦";
+}
+.seat-1,
+.seat-3 {
+  color: var(--hearts);
+}
+.scores-table .seat-dot {
+  font-size: 15px;
+  margin-right: 5px;
+}
+[data-deck="Astral"] .scoreboard-player {
+  background: linear-gradient(#1a2b47, var(--field));
+  border: 0;
+  border-top: 1px solid var(--line);
+  box-shadow: none;
+}
+[data-deck="Astral"] .scoreboard-player.is-leader {
+  border-color: var(--brass);
+}
+[data-deck="Astral"] .scoreboard-player:before {
+  inset: -4px auto auto 50%;
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 0;
+  background: var(--brass);
+  transform: rotate(45deg);
+}
+[data-deck="Prism"] .scoreboard-player {
+  clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 100%);
+  background: #43306c;
+  border: none;
+}
+[data-deck="Prism"] .scoreboard-player:before {
+  display: none;
+}
+[data-deck="Prism"] .scoreboard-player.is-leader {
+  background: var(--brass);
+  color: var(--on-action);
+  --felt: var(--on-action);
+  --hearts: var(--on-action);
+  --ink: var(--on-action);
+}
+.minus-toggle {
+  width: 44px;
+}
+.page-heading {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.page-heading > div {
+  max-width: 100%;
+}
+.page-heading:before {
+  content: "";
+  position: absolute;
+  inset: -20px 0 -23px;
+  z-index: -2;
+  box-shadow: 0 0 0 100vmax var(--coat);
+  clip-path: inset(0 -100vmax);
+  background: radial-gradient(ellipse at 60% 50%, var(--bloom), var(--coat) 65%);
+}
+.main-content:has(.back-link) .page-heading:before {
+  top: -54px;
+}
+.game-heading:before {
+  bottom: -42px;
+}
+@media (min-width: 761px) {
+  .scoreboard-name .seat-dot {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+  }
+  .scoreboard-name {
+    padding: 0 27px;
+  }
+  .scoreboard-player:after {
+    content: "♠";
+    position: absolute;
+    right: 17px;
+    bottom: 17px;
+    transform: rotate(180deg);
+    font:
+      20px/1 Georgia,
+      serif;
+  }
+  .scoreboard-player:nth-child(2):after {
+    content: "♥";
+    color: var(--hearts);
+  }
+  .scoreboard-player:nth-child(3):after {
+    content: "♣";
+  }
+  .scoreboard-player:nth-child(4):after {
+    content: "♦";
+    color: var(--hearts);
+  }
+  .scoreboard-caption {
+    padding-inline: 19px;
+  }
+}
+@media (max-width: 930px) {
+  .header-inner,
+  .header-tools {
+    gap: 12px;
+  }
+  .main-nav {
+    gap: 18px;
+  }
+  .theme-picker span {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .main-content {
+    --gutter: 20px;
+    padding-top: 14px;
+  }
+  .header-inner {
+    padding: 8px 14px 0;
+    gap: 14px 4px;
+  }
+  .header-tools {
+    gap: 3px;
+  }
+  .header-inner .brand {
+    font-size: 22px;
+    gap: 5px;
+  }
+  .header-inner .brand svg {
+    width: 19px;
+  }
+  .login-language .theme-picker span {
+    display: inline;
+  }
+  .login-language {
+    top: 12px;
+  }
+  .deck-back {
+    position: absolute;
+    right: 6%;
+    top: 18%;
+    width: 24%;
+    max-width: 106px;
+    margin: 0;
+  }
+  .page-heading {
+    padding: 0 41% 0 16px;
+    min-height: 145px;
+    margin-bottom: 36px;
+  }
+  .page-heading:before {
+    top: -14px;
+    bottom: -14px;
+  }
+  .page-heading h1 {
+    font-size: clamp(24px, 5.7vw, 32px);
+  }
+  .page-heading p {
+    font-size: 14px;
+  }
+  .page-heading > .button.primary {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+  .deck-scene {
+    width: 39%;
+    height: 190px;
+    overflow: hidden;
+  }
+  .deck-scene > use {
+    transform: scale(1.55);
+  }
+  .main-content .back-link {
+    margin-left: 15px;
+  }
+  .main-content:has(.back-link) .page-heading:before {
+    top: -48px;
+  }
+  .game-heading {
+    padding-bottom: 14px;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .game-heading:before {
+    bottom: -36px;
+  }
+  .game-meta {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .profile-title {
+    flex-wrap: wrap;
+  }
+  .scoreboard {
+    gap: 7px;
+    margin: 0 0 16px;
+  }
+  .scoreboard .scoreboard-player {
+    padding: 13px 7px;
+  }
+  .scoreboard-name {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .scoreboard .seat-dot {
+    font-size: 16px;
+  }
+  .scoreboard-caption {
+    font-size: 12px;
+  }
+  .scoreboard:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .big-score {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+  .scoreboard-player:before {
+    inset: 3px;
+  }
+  .round-entry {
+    padding: 18px;
+  }
+  .score-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .score-inputs > label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .score-field {
+    width: 52%;
+    flex-shrink: 0;
+  }
+  .score-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 420px) {
+  .main-content {
+    --gutter: 16px;
+  }
+  .header-inner {
+    padding-inline: 8px;
+  }
+  .header-inner .language-switch {
+    gap: 5px;
+  }
+  .language-switch > a {
+    padding-left: 5px;
+  }
+  .header-tools {
+    gap: 0;
+  }
+}
+.score-corner {
+  width: 68px;
+  height: 45px;
+  color: var(--trim);
+  opacity: 0.8;
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  pointer-events: none;
+}
+.score-corner.reverse {
+  inset: auto 5px 5px auto;
+  transform: rotate(180deg);
+}
+[data-deck="Astral"] .score-corner {
+  display: none;
+}
+[data-deck="Prism"] .is-leader .score-corner {
+  color: var(--on-action);
+}
+.sheet-layout .section-heading:after {
+  content: "";
+  flex: 1;
+  background: linear-gradient(var(--trim), var(--trim)) center/100% 1px no-repeat;
+  opacity: 0.5;
+  height: 12px;
+}
+.sheet-layout .section-heading > :last-child {
+  order: 1;
+}
+@media (min-width: 1001px) {
+  .sheet-layout:not(.read-only) {
+    grid-template-columns: minmax(0, 1.45fr) minmax(325px, 1fr);
+    gap: 22px;
+  }
+  .round-entry .score-field {
+    width: 52%;
+  }
+  .round-entry .form-stack {
+    gap: 14px;
+  }
+  .round-entry > .help-text {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .score-corner {
+    width: 32px;
+    height: 21px;
+  }
+  .scores-table :is(td, th, th:first-child) {
+    padding: 12px 6px;
+    font-size: 15px;
+    min-width: auto;
+  }
+  .scores-table .round-tools {
+    padding: 3px;
+  }
+  .scores-table .seat-dot {
+    display: none;
+  }
+  .deck-scene {
+    mask-image:
+      linear-gradient(90deg, transparent, #000 17%), linear-gradient(#000 70%, transparent 87%);
+    mask-composite: intersect;
+  }
+}
+.page-heading .button.primary:not(:disabled):hover {
+  background: var(--on-coat);
+  color: var(--coat);
+}

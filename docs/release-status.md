@@ -10,6 +10,20 @@ correction/void history; completion, draws, reopening and archiving; reusable
 player profiles and statistics; JSON export; Polish default and English UI;
 single-administrator authorization enforced on the server and in Postgres.
 
+## Collectible-deck themes
+
+[DDR-0002](decisions/ddr/0002-collectible-deck-themes.md) is accepted.
+Heritage is the default. Astral, Botanica and Prism are available from the
+deck picker. The release branch is `codex/deck-theme-concepts`.
+
+Author verification covered the production build, type checking, lint,
+59 unit tests, documentation checks and the Playwright flow against local
+Supabase. Additional Chromium checks covered every deck at 320, 360, 768
+and 1440 CSS pixels on the score sheet. Switching decks retained a negative
+draft value. The browser test now follows the game participant ID from the
+export because repeated synthetic fixtures can share a name.
+Real devices and a full accessibility audit remain unverified.
+
 ## Infrastructure
 
 - Supabase `tysiac-scorebook`, reference `jjcdblsubngrkiekhxiy`, organization
@@ -24,7 +38,7 @@ single-administrator authorization enforced on the server and in Postgres.
 - Source repository: [mikolajed/1000](https://github.com/mikolajed/1000). The
   maintainer authorized the initial commit and push. Credentials, local
   environment/provider files, generated test records and exports are excluded.
-- Current deployment: `dpl_BkeU4cbLeF3eonSceM1mTDszD9h6`, Node 24, production.
+- Google sign-in deployment: `dpl_BkeU4cbLeF3eonSceM1mTDszD9h6`, Node 24, production.
   [Deployment details](https://vercel.com/mikolajs-projects-19aa3927/tysiac-scorebook/BkeU4cbLeF3eonSceM1mTDszD9h6).
 
 ## Observed verification

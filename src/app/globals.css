@@ -1,13 +1,4 @@
 :root {
-  --felt: #174f42;
-  --felt-deep: #103c33;
-  --sheet: #fafcf9;
-  --ink: #172c29;
-  --mist: #e8eee9;
-  --brass: #d7b66c;
-  --hearts: #af3a46;
-  --muted: #60706b;
-  --line: #dce4dd;
   --font-body: "Source Sans 3", sans-serif;
   --font-display: "Literata", Georgia, serif;
 }
@@ -19,7 +10,7 @@ html {
 }
 body {
   margin: 0;
-  background: #f0f4ef;
+  background: var(--field);
   color: var(--ink);
   font-family: var(--font-body);
   font-size: 17px;
@@ -59,8 +50,8 @@ input {
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  border: 1px solid #819087;
-  background: white;
+  border: 1px solid var(--control);
+  background: var(--sheet);
   padding: 10px 13px;
   color: var(--ink);
   outline-offset: 3px;
@@ -75,7 +66,7 @@ input:disabled {
   background: var(--mist);
 }
 :focus-visible {
-  outline: 3px solid #aa7c20;
+  outline: 3px solid var(--felt);
   outline-offset: 4px;
 }
 h1,
@@ -193,7 +184,7 @@ table {
 }
 .button.primary {
   background: var(--felt);
-  color: var(--sheet);
+  color: var(--on-action);
   border: 1px solid var(--felt);
 }
 .button.primary:not(:disabled):hover {
@@ -203,7 +194,7 @@ table {
 .button.secondary {
   background: var(--sheet);
   color: var(--felt);
-  border: 1px solid #aebfb4;
+  border: 1px solid var(--control);
 }
 .button.subtle {
   background: transparent;
@@ -242,7 +233,7 @@ table {
 }
 .icon-button.danger:hover {
   color: var(--hearts);
-  background: #f8e9e9;
+  background: var(--mist);
 }
 .feedback {
   font-size: 15px;
@@ -302,10 +293,10 @@ table {
   color: var(--felt);
 }
 
-/* A quiet score sheet against the card-table green. */
+/* Shared application shell. */
 .site-header {
-  background: var(--felt);
-  color: var(--sheet);
+  background: var(--coat);
+  color: var(--on-coat);
   border-bottom: 1px solid #ffffff15;
 }
 .header-inner {
@@ -343,10 +334,10 @@ table {
   align-items: center;
   position: relative;
   font-size: 16px;
-  color: #d4e0d9;
+  color: var(--on-coat);
 }
 .main-nav a[aria-current="page"] {
-  color: white;
+  color: var(--on-coat);
 }
 .main-nav a[aria-current="page"]:after {
   content: "";
@@ -383,11 +374,11 @@ table {
   opacity: 1;
 }
 .logout {
-  color: #d4e0d9;
+  color: var(--on-coat);
 }
 .logout:hover {
   background: #ffffff15;
-  color: white;
+  color: var(--on-coat);
 }
 .main-content {
   max-width: 1224px;
@@ -411,7 +402,7 @@ table {
   flex-shrink: 0;
 }
 .heading-icon {
-  color: #8ba296;
+  color: var(--felt);
 }
 .site-footer {
   max-width: 1160px;
@@ -475,7 +466,7 @@ table {
   font-size: 13px;
   border-radius: 5px;
   padding: 0 6px;
-  background: #e1e9e2;
+  background: var(--mist);
   font-weight: 600;
   min-width: 20px;
   text-align: center;
@@ -495,11 +486,11 @@ table {
   transition: border-color 0.15s;
 }
 .game-card:hover {
-  border-color: #9bb2a4;
+  border-color: var(--control);
 }
 .game-card.active-game {
-  background: var(--felt);
-  color: var(--sheet);
+  background: var(--coat);
+  color: var(--on-coat);
   border-color: var(--felt);
 }
 .game-card-top {
@@ -512,7 +503,7 @@ table {
   margin-bottom: 20px;
 }
 .active-game .game-card-top {
-  color: #d2dfd7;
+  color: var(--on-coat);
 }
 .status {
   display: inline-flex;
@@ -523,7 +514,7 @@ table {
   font-size: 14px;
   line-height: 1.4;
   background: var(--mist);
-  color: #4b6155;
+  color: var(--muted);
   white-space: nowrap;
 }
 .status > span {
@@ -533,15 +524,15 @@ table {
   background: currentColor;
 }
 .status-in_progress {
-  background: #e4eedf;
-  color: #3d662c;
+  background: var(--mist);
+  color: var(--felt);
 }
 .active-game .status-in_progress {
   background: #ffffff13;
-  color: #e3e7ae;
+  color: var(--brass);
 }
 .status-completed {
-  background: #e6eeea;
+  background: var(--mist);
   color: var(--felt);
 }
 .status-archived {
@@ -600,7 +591,7 @@ table {
 }
 .active-game .game-card-bottom {
   border-color: #ffffff20;
-  color: #d3e2d9;
+  color: var(--on-coat);
 }
 .game-card-bottom > span:last-child {
   display: flex;
@@ -634,8 +625,8 @@ table {
 .empty-card-art {
   width: 84px;
   height: 108px;
-  border: 1px solid #b0c1b6;
-  background: #edf2eb;
+  border: 1px solid var(--control);
+  background: var(--mist);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -645,7 +636,7 @@ table {
   transform: rotate(-8deg);
   box-shadow:
     8px 4px 0 -1px var(--sheet),
-    8px 4px 0 0 #c6d2c8;
+    8px 4px 0 0 var(--line);
 }
 
 /* Forms keep the same seat order as the score sheet. */
@@ -684,7 +675,7 @@ table {
   align-items: center;
   gap: 12px;
   text-align: left;
-  background: white;
+  background: var(--sheet);
   padding: 14px;
   min-height: 72px;
   color: var(--ink);
@@ -695,7 +686,7 @@ table {
 }
 .player-choice.chosen {
   border-color: var(--felt);
-  background: #edf4ec;
+  background: var(--mist);
   box-shadow: inset 0 0 0 1px var(--felt);
 }
 .player-choice .seat-number {
@@ -713,7 +704,7 @@ table {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #e1e9df;
+  background: var(--mist);
   color: var(--felt);
   font-weight: 600;
   display: inline-flex;
@@ -730,7 +721,7 @@ table {
   width: 74px;
   height: 74px;
   font-size: 32px;
-  border: 1px solid #c8d6c9;
+  border: 1px solid var(--line);
 }
 .target-field {
   max-width: 200px;
@@ -777,7 +768,7 @@ table {
   border-top: 1px solid var(--line);
 }
 .player-row:hover {
-  background: #f0f5ef;
+  background: var(--mist);
 }
 .player-row-name {
   min-width: 0;
@@ -807,7 +798,7 @@ table {
 }
 .player-row > svg {
   margin-left: 8px;
-  color: #7a9384;
+  color: var(--muted);
 }
 .archived-players > summary {
   padding: 18px 28px;
@@ -824,8 +815,8 @@ table {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: 16px;
-  background: var(--felt);
-  color: var(--sheet);
+  background: var(--coat);
+  color: var(--on-coat);
   padding: 28px 12px;
 }
 .stats-strip > div {
@@ -840,7 +831,7 @@ table {
 }
 .stats-strip span {
   font-size: 15px;
-  color: #d9e3dc;
+  color: var(--on-coat);
 }
 .stats-strip strong {
   font-family: var(--font-display);
@@ -886,7 +877,7 @@ table {
   border-top: 1px solid var(--line);
 }
 .recent-row:hover {
-  background: #eff4ed;
+  background: var(--mist);
 }
 .recent-row > div {
   margin-right: auto;
@@ -936,7 +927,7 @@ table {
 .target-label {
   display: flex;
   flex-direction: column;
-  border-left: 1px solid #b7c6bb;
+  border-left: 1px solid var(--line);
   padding-left: 24px;
   color: var(--muted);
   font-size: 14px;
@@ -984,24 +975,7 @@ table {
   min-width: 0;
 }
 .scoreboard-name > svg {
-  color: #917126;
-}
-.seat-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--felt);
-  flex-shrink: 0;
-}
-.seat-1 {
-  background: #9e4b54;
-}
-.seat-2 {
-  background: #a68231;
-}
-.seat-3 {
-  background: #546f9b;
+  color: var(--felt);
 }
 .big-score {
   font-family: var(--font-display);
@@ -1016,15 +990,6 @@ table {
 .scoreboard-caption {
   color: var(--muted);
   font-size: 14px;
-}
-.scoreboard-player.is-leader:after {
-  content: "";
-  position: absolute;
-  bottom: -26px;
-  height: 3px;
-  background: var(--brass);
-  left: 25%;
-  right: 25%;
 }
 .negative-score {
   color: var(--hearts);
@@ -1078,8 +1043,8 @@ table {
 }
 .score-field {
   display: flex;
-  border: 1px solid #819087;
-  background: white;
+  border: 1px solid var(--control);
+  background: var(--sheet);
   border-radius: 8px;
   overflow: hidden;
   min-width: 0;
@@ -1104,7 +1069,7 @@ table {
 .minus-toggle {
   border: 0;
   border-right: 1px solid var(--line);
-  background: #f2f5ef;
+  background: var(--mist);
   border-radius: 0;
   width: 35px;
   display: flex;
@@ -1114,7 +1079,7 @@ table {
   color: var(--muted);
 }
 .minus-toggle.negative {
-  background: #f6e5e6;
+  background: var(--mist);
   color: var(--hearts);
 }
 .table-scroll {
@@ -1137,7 +1102,7 @@ table {
   font-size: 14px;
   font-weight: 600;
   color: var(--muted);
-  background: #f2f6f0;
+  background: var(--mist);
   vertical-align: bottom;
   overflow-wrap: anywhere;
   max-width: 140px;
@@ -1152,7 +1117,7 @@ table {
   z-index: 1;
 }
 .scores-table thead th:first-child {
-  background: #f2f6f0;
+  background: var(--mist);
 }
 .scores-table tbody th {
   font-weight: 400;
@@ -1167,10 +1132,10 @@ table {
 .scores-table tfoot th,
 .scores-table tfoot td {
   font-weight: 600;
-  background: #edf3e9;
+  background: var(--mist);
 }
 .scores-table tfoot th:first-child {
-  background: #edf3e9;
+  background: var(--mist);
 }
 .scores-table .round-tools {
   padding: 4px 10px;
@@ -1223,7 +1188,7 @@ table {
 }
 .empty-suit {
   font-family: Georgia, serif;
-  color: #b1c2b3;
+  color: var(--muted);
   font-size: 52px;
   display: block;
   margin-bottom: 10px;
@@ -1300,8 +1265,8 @@ table {
   grid-template-columns: 1fr 1fr;
 }
 .login-identity {
-  background: var(--felt);
-  color: var(--sheet);
+  background: var(--coat);
+  color: var(--on-coat);
   padding: 40px 56px 32px;
   display: flex;
   flex-direction: column;
@@ -1317,85 +1282,6 @@ table {
   opacity: 0.055;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.6' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.login-art {
-  position: relative;
-  align-self: center;
-  width: 290px;
-  height: 345px;
-  margin: 65px 0 44px;
-}
-.art-card {
-  position: absolute;
-  width: 224px;
-  height: 314px;
-  border-radius: 13px;
-  box-shadow: 0 18px 32px #05251c30;
-}
-.card-back {
-  background: #1e6050;
-  border: 9px solid #e0e9da;
-  transform: rotate(-14deg);
-  left: 0;
-  top: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #8fa982;
-  font-size: 125px;
-  box-shadow: inset 0 0 0 1px #8fa982;
-}
-.card-back:before {
-  content: "";
-  position: absolute;
-  inset: 9px;
-  border: 1px solid #b9bca980;
-  border-radius: 3px;
-}
-.card-front {
-  background: var(--sheet);
-  color: var(--felt);
-  transform: rotate(8deg);
-  left: 55px;
-  top: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.card-corner {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 27px;
-  line-height: 1.3;
-}
-.card-corner.bottom {
-  top: auto;
-  left: auto;
-  bottom: 14px;
-  right: 16px;
-  transform: rotate(180deg);
-}
-.card-number {
-  font-family: var(--font-display);
-  font-size: 57px;
-  line-height: 1.3;
-  letter-spacing: -4px;
-  display: flex;
-  flex-direction: column;
-  text-align: center;
-}
-.card-number > span {
-  font-family: Georgia, serif;
-  font-size: 17px;
-  letter-spacing: 7px;
-  margin-left: 7px;
-  margin-top: 7px;
-  color: #9a7740;
-}
 .login-tagline {
   margin: 0 auto;
   max-width: 440px;
@@ -1410,14 +1296,14 @@ table {
 }
 .login-tagline p {
   font-size: 17px;
-  color: #c5d6ca;
+  color: var(--on-coat);
   margin: 16px auto 0;
   max-width: 34ch;
   line-height: 1.65;
 }
 .login-felt-note {
   font-size: 14px;
-  color: #bed1c2;
+  color: var(--on-coat);
   margin: auto auto 0;
   padding-top: 40px;
 }
@@ -1465,7 +1351,7 @@ table {
   gap: 12px;
 }
 .google-login > .button {
-  background: white;
+  background: var(--sheet);
 }
 .login-divider {
   display: flex;
@@ -1526,10 +1412,6 @@ table {
     padding-left: 80px;
     padding-right: 80px;
   }
-  .login-art {
-    margin-top: 90px;
-    margin-bottom: 65px;
-  }
   .login-tagline h1 {
     font-size: 40px;
   }
@@ -1571,11 +1453,6 @@ table {
   }
   .login-tagline h1 {
     font-size: 30px;
-  }
-  .login-art {
-    transform: scale(0.88);
-    margin-top: 35px;
-    margin-bottom: 10px;
   }
   .site-footer {
     margin: 0 32px;
@@ -1709,15 +1586,9 @@ table {
     font-size: 15px;
     gap: 6px;
   }
-  .scoreboard-name .seat-dot {
-    display: none;
-  }
   .big-score {
     font-size: 36px;
     letter-spacing: -1px;
-  }
-  .scoreboard-player.is-leader:after {
-    bottom: -22px;
   }
   .scoreboard-caption {
     font-size: 13px;
@@ -1785,17 +1656,6 @@ table {
   }
   .login-identity > .brand {
     font-size: 26px;
-  }
-  .login-art {
-    width: 145px;
-    height: 163px;
-    transform: scale(0.48);
-    transform-origin: center top;
-    margin: 18px 0 -79px;
-    align-self: flex-end;
-    position: absolute;
-    right: 25px;
-    top: 22px;
   }
   .login-tagline {
     margin: 29px 0 0;
