@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# Local configuration, credentials and provider state
+.env*
+!.env.example
+.vercel/
+supabase/.temp/
+supabase/.branches/
+*.local.md
+*.local.json
+*.local.*
+*.log
+
+# Private keys, database dumps and generated seed data
+*.pem
+*.key
+*.p12
+*.pfx
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+supabase/seed.sql
+supabase/seeds/
+
+# Private data exports
+backups/
+
+# Local files
+.DS_Store
+__pycache__/
+.venv/
+artifacts/
+.local-ops/

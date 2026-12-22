@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.venv/
+.vercel/
+.local-ops/
+artifacts/
+backups/
+*.local.json
+package-lock.json

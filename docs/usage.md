@@ -1,0 +1,79 @@
+# User guide
+
+This guide describes the implemented application. See [release status](release-status.md)
+for the production address and verification results.
+Polish is the default; `English` switches to English and remembers the choice.
+
+## Sign in
+
+Open the application and choose `Zaloguj się` / `Sign in`. Use the administrator's
+email and the password set privately in Supabase Auth. There is no public
+registration. Player profiles do not need email addresses or accounts.
+
+The site is private, as accepted in SDR-0001. A successful login from an
+unapproved account does not unlock data
+or editing. Sign out on shared devices.
+
+## Start a game
+
+1. Choose `Nowa gra` / `New game`.
+2. Select 2–4 distinct players, normally three. Add a profile if needed.
+3. Check their order and the target, normally 1000, then choose
+   `Rozpocznij grę` / `Start game`.
+
+Player order stays fixed for that game. The score sheet starts at zero.
+
+## Save a round
+
+Enter each player's final points for the round, including penalties. For
+example, `67`, `33`, `-100`. Use the minus toggle if the phone keyboard does
+not show a minus sign. Enter `0` explicitly for a zero score.
+
+Choose `Zapisz rozdanie` / `Save round`. Wait for `Zapisano rozdanie` /
+`Round saved` before entering the next round. The application adds exact
+integers: it never changes `67` to `65` or `70`.
+
+The scorebook does not calculate declarations, melds or beczka rules. Include
+their final effect in the points you enter. Blank and fractional inputs cannot
+be saved. If the connection fails, keep the page open and use its retry/check
+status action; do not enter the same round as a new one.
+
+## Continue or correct a game
+
+Open `Rozgrywki` / `Games` and find an unfinished game. Its saved participants,
+rounds and totals are available after login, including on another device.
+Leaving the page pauses play naturally; only confirmed rounds are saved.
+Unsaved form values are not a cross-device backup.
+
+Choose a round's `Edytuj` / `Edit` action to correct points. Choose
+`Unieważnij rozdanie` / `Void round` for an accidental round. Voided rounds
+stay visible in history and stop contributing to totals. Corrections preserve
+the previous saved values in history.
+
+## Finish, reopen or archive
+
+At the target the application offers `Zakończ grę` / `Finish game`; finishing
+is explicit. The highest exact total wins. Tied highest totals are recorded as
+a draw, or you can keep playing to resolve the tie.
+
+A completed game contributes to player statistics. Use `Wznów grę` /
+`Reopen game` before changing it; its statistics return when completed again.
+Archive an accidental or abandoned game to keep it out of the active list
+and statistics while retaining its history.
+
+## Player statistics and backup
+
+Open `Gracze` / `Players`, then choose a person to see games played, wins,
+draws, win rate, total points, best score and recent completed games.
+Unfinished and archived games are excluded. An empty sample shows a dash
+for unavailable averages and rates. A player's name can change without
+splitting the profile's statistics.
+
+Use the administrator-only `Pobierz kopię danych` / `Download data backup`
+action periodically, especially after a session. Store the JSON file privately.
+It is a data export, not an automatic restore button. The operator restore
+procedure is described in the [deployment guide](deployment.md).
+
+If the database has been paused by the free hosting plan, ask the deployment
+operator to restore it in Supabase. An outage must appear as an error rather
+than an empty scorebook or a successful save.
