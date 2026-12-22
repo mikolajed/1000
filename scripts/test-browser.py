@@ -33,7 +33,8 @@ def totals(page, expected):
 
 def screenshot(page, name, width):
     page.set_viewport_size({"width": width, "height": 980})
-    settle(page)
+    # Callers already check visible content. Background requests can outlive a retry.
+    page.evaluate("document.fonts.ready")
     page.screenshot(path=str(artifacts / name), full_page=True)
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), f"Page overflow at {width}px"
 
@@ -47,8 +48,14 @@ with sync_playwright() as p:
     expect(page.get_by_role("heading", name="Tysiąc", exact=True)).to_be_visible()
     expect(page.locator("form")).to_have_count(0)
     expect(page.locator(".deck-back")).to_be_visible()
-    screenshot(page,"welcome-desktop.png",1440)
-    screenshot(page,"welcome-mobile.png",360)
+    for width in [1440, 760, 360]:
+        screenshot(page, f"welcome-{width}.png", width)
+        # The center card must fill the hand even at the login page's mobile breakpoint.
+        assert page.locator(".deck-back").evaluate("""card => {
+            const hand = card.parentElement.getBoundingClientRect();
+            const back = card.getBoundingClientRect();
+            return Math.abs(back.width - hand.width) < 1 && Math.abs(back.left - hand.left) < 1;
+        }"""), f"Misaligned welcome card at {width}px"
     page.get_by_role("link", name="English", exact=True).click()
     expect(page).to_have_url(f"{BASE}/en")
     page.get_by_role("link", name="Sign in", exact=True).click()
@@ -76,6 +83,12 @@ with sync_playwright() as p:
     page.get_by_role("button", name="Rozpocznij grę", exact=True).click()
     expect(page.get_by_role("heading", name=game_name, exact=True)).to_be_visible()
     game_url = page.url
+    fill_scores(page, [1000, 0, -1000])
+    for width in [360, 768, 1001, 1440]:
+        page.set_viewport_size({"width": width, "height": 980})
+        assert page.locator(".score-field input").evaluate_all(
+            "inputs => inputs.every(input => input.scrollWidth <= input.clientWidth)"
+        ), f"Clipped score at {width}px"
     fill_scores(page,[67,33,100])
     page.get_by_role("button",name="Zmień znak na minus lub plus: Chris",exact=True).click()
     expect(page.locator(".score-field input").nth(2)).to_have_value("-100")

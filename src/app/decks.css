@@ -115,10 +115,12 @@
   background: radial-gradient(ellipse at 68% 50%, var(--bloom), var(--coat) 80%);
 }
 .deck-back {
+  color: var(--brass);
+}
+.login-identity .deck-back {
   width: min(245px, 70%);
   align-self: center;
   transform: rotate(6deg);
-  color: var(--brass);
   margin: 46px auto;
   filter: drop-shadow(0 10px 14px #0004);
 }
@@ -477,7 +479,7 @@
   .login-language {
     top: 12px;
   }
-  .deck-back {
+  .login-identity .deck-back {
     position: absolute;
     right: 6%;
     top: 18%;
@@ -633,9 +635,6 @@
   .sheet-layout:not(.read-only) {
     grid-template-columns: minmax(0, 1.45fr) minmax(325px, 1fr);
     gap: 22px;
-  }
-  .round-entry .score-field {
-    width: 52%;
   }
   .round-entry .form-stack {
     gap: 14px;

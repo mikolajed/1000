@@ -17,6 +17,11 @@ Author checks in local Chromium covered both languages, all four decks,
 the one-time animation, reduced motion, portrait and landscape layouts,
 password login, administrator redirection and signed-out private route denial.
 
+Local Chromium checks of the responsive layout fixes covered all four decks
+at widths from 320 to 1440 CSS pixels. At 666 pixels the center card fills
+the 180-pixel hand. The browser suite checks card alignment and verifies that
+`1000`, `0` and `-1000` fit in the round form without horizontal scrolling.
+
 ## Collectible-deck themes
 
 [DDR-0002](decisions/ddr/0002-collectible-deck-themes.md) is accepted.

@@ -1029,7 +1029,7 @@ table {
 }
 .score-inputs > label {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 126px;
+  grid-template-columns: minmax(0, 1fr) clamp(126px, 52%, 180px);
   align-items: center;
   gap: 12px;
   font-size: 16px;
